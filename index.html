@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conéctate con Respeto</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7ff;
+            color: #1f2937;
+        }
+
+        /* =========================
+           MENÚ
+        ========================= */
+
+        nav {
+            background: white;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.10);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #1e3a8a;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #7c3aed;
+        }
+
+        /* =========================
+           PORTADA
+        ========================= */
+
+        .hero {
+            min-height: 600px;
+
+            background: linear-gradient(
+                135deg,
+                #172554,
+                #1e3a8a,
+                #6d28d9
+            );
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 60px 20px;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            z-index: 2;
+        }
+
+        .shield {
+            font-size: 70px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.6;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* =========================
+           CÍRCULOS DECORATIVOS
+        ========================= */
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+
+        .circle-one {
+            width: 300px;
+            height: 300px;
+            background: white;
+            top: -100px;
+            left: -100px;
+        }
+
+        .circle-two {
+            width: 400px;
+            height: 400px;
+            background: white;
+            bottom: -180px;
+            right: -120px;
+        }
+
+        /* =========================
+           BOTONES
+        ========================= */
+
+        .buttons {
+            margin-top: 35px;
+        }
+
+        .button {
+            display: inline-block;
+
+            padding: 15px 25px;
+            margin: 8px;
+
+            border-radius: 30px;
+
+            background: white;
+            color: #1e3a8a;
+
+            text-decoration: none;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .button-secondary:hover {
+            background: white;
+            color: #1e3a8a;
+        }
+
+        /* =========================
+           INTRODUCCIÓN
+        ========================= */
+
+        .intro {
+            max-width: 900px;
+
+            margin: 60px auto;
+            padding: 35px;
+
+            background: white;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .intro h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        .intro p {
+            color: #1f2937;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           SECCIONES
+        ========================= */
+
+        section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        section h2 {
+            color: #1e3a8a;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        section > p {
+            color: #1f2937;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           TARJETAS
+        ========================= */
+
+        .card-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            flex: 1;
+
+            min-width: 250px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .card h3 {
+            color: #6d28d9;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #1f2937;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           LEYES
+        ========================= */
+
+        #leyes {
+            margin-top: 70px;
+        }
+
+        #leyes > p {
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           FUENTES
+        ========================= */
+
+        .fuentes {
+            margin-top: 40px;
+
+            padding: 30px;
+
+            background: white;
+
+            border-radius: 15px;
+
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+            text-align: center;
+        }
+
+        .fuentes h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .fuentes p {
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        .fuentes a {
+            display: block;
+
+            color: #6d28d9;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            margin: 14px 0;
+
+            transition: 0.3s;
+        }
+
+        .fuentes a:hover {
+            color: #1e3a8a;
+            text-decoration: underline;
+        }
+
+        /* =========================
+           QUIZ
+        ========================= */
+
+        .quiz-box {
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 20px;
+
+            margin-top: 30px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+
+            text-align: center;
+        }
+
+        .quiz-progress {
+            color: #6d28d9;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        /* BARRA DE PROGRESO */
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+
+            background: #e5e7eb;
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            margin-bottom: 25px;
+        }
+
+        .progress-fill {
+            width: 10%;
+            height: 100%;
+
+            background: linear-gradient(
+                90deg,
+                #1e3a8a,
+                #6d28d9
+            );
+
+            border-radius: 20px;
+
+            transition: width 0.4s ease;
+        }
+
+        .quiz-question {
+            color: #1e3a8a;
+
+            font-size: 24px;
+
+            line-height: 1.4;
+
+            margin-bottom: 25px;
+        }
+
+        .quiz-options {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+
+            max-width: 750px;
+
+            margin: auto;
+        }
+
+        .quiz-option {
+            background: #f4f7ff;
+
+            border: 2px solid #dbe4ff;
+
+            border-radius: 12px;
+
+            padding: 18px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: #6d28d9;
+            transform: translateY(-2px);
+        }
+
+        .quiz-option.correct {
+            background: #dcfce7;
+
+            border-color: #22c55e;
+
+            color: #166534;
+
+            animation: correctAnswer 0.5s ease;
+        }
+
+        .quiz-option.incorrect {
+            background: #fee2e2;
+
+            border-color: #ef4444;
+
+            color: #991b1b;
+
+            animation: incorrectAnswer 0.5s ease;
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+        }
+
+        /* ANIMACIÓN CORRECTA */
+
+        @keyframes correctAnswer {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.04);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+        /* ANIMACIÓN INCORRECTA */
+
+        @keyframes incorrectAnswer {
+
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            50% {
+                transform: translateX(6px);
+            }
+
+            75% {
+                transform: translateX(-4px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+
+        }
+
+        .quiz-feedback {
+            min-height: 25px;
+
+            margin-top: 20px;
+
+            font-weight: bold;
+        }
+
+        .quiz-next {
+            margin-top: 25px;
+
+            padding: 13px 28px;
+
+            border: none;
+
+            border-radius: 25px;
+
+            background: #6d28d9;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            display: none;
+
+            transition: 0.3s;
+        }
+
+        .quiz-next:hover {
+            background: #4c1d95;
+
+            transform: translateY(-2px);
+        }
+
+        .quiz-result {
+            display: none;
+            text-align: center;
+        }
+
+        .quiz-result h3 {
+            color: #1e3a8a;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-score {
+            font-size: 50px;
+
+            font-weight: bold;
+
+            color: #6d28d9;
+
+            margin: 20px 0;
+        }
+
+        .quiz-message {
+            font-size: 19px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+        .quiz-restart {
+            padding: 13px 28px;
+
+            border: none;
+
+            border-radius: 25px;
+
+            background: #1e3a8a;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .quiz-restart:hover {
+            background: #172554;
+
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           MITOS Y REALIDADES
+        ========================= */
+
+        .mito-card {
+            border-top: 5px solid #6d28d9;
+        }
+
+        .mito-card h3 {
+            color: #dc2626;
+        }
+
+        .realidad {
+            margin-top: 20px;
+
+            padding: 18px;
+
+            background: #f0fdf4;
+
+            border-radius: 12px;
+
+            border-left: 4px solid #22c55e;
+        }
+
+        .realidad strong {
+            color: #16a34a;
+
+            display: block;
+
+            margin-bottom: 8px;
+        }
+
+        .realidad p {
+            margin: 0;
+
+            color: #1f2937;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #111827;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 30px;
+
+            margin-top: 70px;
+        }
+
+        footer p {
+            color: white;
+            margin: 5px;
+        }
+
+        /* =========================
+           CELULARES
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .hero {
+                min-height: 550px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px;
+            }
+
+            .card {
+                min-width: 100%;
+            }
+
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-question {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         PORTADA
+    ========================= -->
+
+    <header class="hero">
+
+        <div class="circle circle-one"></div>
+
+        <div class="circle circle-two"></div>
+
+        <div class="hero-content">
+
+            <div class="shield">
+                🛡️
+            </div>
+
+            <h1>
+                Conéctate con Respeto
+            </h1>
+
+            <h2>
+                Las palabras también dejan huella.
+            </h2>
+
+            <p>
+                Aprende a reconocer, prevenir y actuar frente
+                al ciberbullying para construir una convivencia
+                escolar basada en el respeto.
+            </p>
+
+            <div class="buttons">
+
+                <a
+                    href="#que-es"
+                    class="button"
+                >
+                    Conocer el ciberbullying
+                </a>
+
+                <a
+                    href="#prevencion"
+                    class="button button-secondary"
+                >
+                    ¿Cómo prevenirlo?
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MENÚ
+    ========================= -->
+
+    <nav>
+
+        <a href="#que-es">
+            ¿Qué es?
+        </a>
+
+        <a href="#consecuencias">
+            Consecuencias
+        </a>
+
+        <a href="#prevencion">
+            Prevención
+        </a>
+
+        <a href="#ayuda">
+            ¿Qué hacer?
+        </a>
+
+        <a href="#leyes">
+            ⚖️ Leyes
+        </a>
+
+        <a href="#quiz">
+            🧠 Quiz
+        </a>
+
+        <a href="#mitos">
+            🧠 Mitos
+        </a>
+
+    </nav>
+
+
+    <!-- =========================
+         INTRODUCCIÓN
+    ========================= -->
+
+    <div class="intro">
+
+        <h2>
+            💙 Un proyecto de DPCC
+        </h2>
+
+        <p>
+            Esta página web tiene como propósito informar y
+            concientizar a los estudiantes sobre el ciberbullying,
+            sus consecuencias y las formas de prevenirlo,
+            promoviendo una convivencia escolar basada en el
+            respeto y el buen uso de las redes sociales.
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         ¿QUÉ ES?
+    ========================= -->
+
+    <section id="que-es">
+
+        <h2>
+            📱 ¿Qué es el ciberbullying?
+        </h2>
+
+        <p>
+            El ciberbullying es una forma de acoso que ocurre
+            mediante redes sociales, aplicaciones de mensajería,
+            videojuegos y otras plataformas digitales. Puede
+            incluir insultos, burlas, amenazas, difusión de rumores
+            o publicación de contenido sin permiso con la intención
+            de perjudicar a otra persona.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         CONSECUENCIAS
+    ========================= -->
+
+    <section id="consecuencias">
+
+        <h2>
+            ⚠️ Consecuencias
+        </h2>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <h3>
+                    🧠 Bienestar emocional
+                </h3>
+
+                <p>
+                    Puede provocar tristeza, estrés, miedo,
+                    inseguridad y baja autoestima.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+                    📚 Vida escolar
+                </h3>
+
+                <p>
+                    Puede afectar la concentración, participación
+                    y rendimiento académico.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+                    🤝 Convivencia
+                </h3>
+
+                <p>
+                    Genera conflictos y perjudica las relaciones
+                    entre los estudiantes.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PREVENCIÓN
+    ========================= -->
+
+    <section id="prevencion">
+
+        <h2>
+            🛡️ ¿Cómo prevenirlo?
+        </h2>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <h3>
+                    💬 Respeta
+                </h3>
+
+                <p>
+                    Trata a los demás con respeto tanto en
+                    Internet como fuera de él.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+                    📵 Piensa antes de publicar
+                </h3>
+
+                <p>
+                    Antes de compartir una foto, comentario o video,
+                    piensa en cómo podría afectar a otra persona.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+                    🚨 Denuncia
+                </h3>
+
+                <p>
+                    Si encuentras un caso de ciberbullying,
+                    informa a un adulto de confianza o a una
+                    autoridad de la institución educativa.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ¿QUÉ HACER?
+    ========================= -->
+
+    <section id="ayuda">
+
+        <h2>
+            💙 ¿Qué hacer ante un caso?
+        </h2>
+
+        <p>
+            Si tú o alguien que conoces está siendo víctima de
+            ciberbullying, no es necesario enfrentarlo solo.
+            Guarda evidencias, evita responder a las agresiones,
+            bloquea al responsable e informa a un adulto de
+            confianza o a una autoridad de la institución educativa.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         LEYES Y NORMAS
+    ========================= -->
+
+    <section id="leyes">
+
+        <h2>
+            ⚖️ Conoce las normas
+        </h2>
+
+        <p>
+            Conocer nuestros derechos y las normas que protegen
+            la convivencia escolar nos ayuda a actuar frente al
+            bullying y al ciberbullying.
+        </p>
+
+        <div class="card-container">
+
+            <div class="card">
+
+                <h3>
+                    🛡️ Ley N.° 29719
+                </h3>
+
+                <p>
+                    Es la Ley que promueve la convivencia sin violencia
+                    en las instituciones educativas. Establece mecanismos
+                    para prevenir, evitar y atender situaciones de acoso
+                    entre estudiantes.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+                    📱 Ciberacoso
+                </h3>
+
+                <p>
+                    El ciberbullying es una forma de violencia que puede
+                    producirse mediante redes sociales, mensajes y otras
+                    tecnologías digitales. Las instituciones educativas
+                    cuentan con medidas y protocolos para prevenir y
+                    atender estos casos.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>
+                    🤝 Ley N.° 26300
+                </h3>
+
+                <p>
+                    La Ley de los Derechos de Participación y Control
+                    Ciudadanos establece mecanismos para que la ciudadanía
+                    participe en asuntos públicos. En nuestro proyecto,
+                    se relaciona con la participación de los estudiantes
+                    para contribuir a solucionar problemas de su comunidad.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FUENTES -->
+
+        <div class="fuentes">
+
+            <h3>
+                📚 Fuentes oficiales
+            </h3>
+
+            <p>
+                Consulta las fuentes utilizadas para elaborar
+                esta sección:
+            </p>
+
+            <a
+                href="https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/118447-29719"
+                target="_blank"
+            >
+                📄 Ley N.° 29719 — Congreso de la República
+            </a>
+
+            <a
+                href="https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/2743021-26300"
+                target="_blank"
+            >
+                📄 Ley N.° 26300 — Congreso de la República
+            </a>
+
+            <a
+                href="https://www.gob.pe/es/90856-ministerio-de-educacion-conceptos-basicos-del-bullying"
+                target="_blank"
+            >
+                📘 Ministerio de Educación — Conceptos básicos del bullying
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         QUIZ
+    ========================= -->
+
+    <section id="quiz">
+
+        <h2>
+            🧠 ¿Cuánto sabes sobre el ciberbullying?
+        </h2>
+
+        <p>
+            Pon a prueba tus conocimientos con este quiz de
+            10 preguntas.
+        </p>
+
+
+        <div class="quiz-box">
+
+            <div id="quiz-container">
+
+                <div
+                    class="quiz-progress"
+                    id="quiz-progress"
+                >
+                    Pregunta 1 de 10
+                </div>
+
+
+                <!-- BARRA DE PROGRESO -->
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="progress-fill"
+                    ></div>
+
+                </div>
+
+
+                <div
+                    class="quiz-question"
+                    id="quiz-question"
+                >
+                </div>
+
+
+                <div
+                    class="quiz-options"
+                    id="quiz-options"
+                >
+                </div>
+
+
+                <div
+                    class="quiz-feedback"
+                    id="quiz-feedback"
+                >
+                </div>
+
+
+                <button
+                    class="quiz-next"
+                    id="quiz-next"
+                    onclick="nextQuestion()"
+                >
+                    Siguiente →
+                </button>
+
+            </div>
+
+
+            <!-- RESULTADO -->
+
+            <div
+                class="quiz-result"
+                id="quiz-result"
+            >
+
+                <h3>
+                    🎉 ¡Quiz terminado!
+                </h3>
+
+                <div
+                    class="quiz-score"
+                    id="quiz-score"
+                >
+                </div>
+
+                <p
+                    class="quiz-message"
+                    id="quiz-message"
+                >
+                </p>
+
+                <button
+                    class="quiz-restart"
+                    onclick="restartQuiz()"
+                >
+                    🔄 Intentar nuevamente
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MITOS Y REALIDADES
+    ========================= -->
+
+    <section id="mitos">
+
+        <h2>
+            🧠 Mitos y realidades
+        </h2>
+
+        <p>
+            Existen muchas ideas equivocadas sobre el ciberbullying.
+            Aprende a diferenciar un mito de una realidad.
+        </p>
+
+
+        <div class="card-container">
+
+
+            <div class="card mito-card">
+
+                <h3>
+                    ❌ MITO
+                </h3>
+
+                <p>
+                    "Si ocurre solamente en Internet, no es un
+                    problema real."
+                </p>
+
+                <div class="realidad">
+
+                    <strong>
+                        ✅ REALIDAD
+                    </strong>
+
+                    <p>
+                        El ciberbullying puede afectar el bienestar
+                        y la convivencia de los estudiantes, aunque
+                        ocurra mediante medios digitales.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mito-card">
+
+                <h3>
+                    ❌ MITO
+                </h3>
+
+                <p>
+                    "Compartir una foto de alguien sin permiso
+                    no tiene consecuencias."
+                </p>
+
+                <div class="realidad">
+
+                    <strong>
+                        ✅ REALIDAD
+                    </strong>
+
+                    <p>
+                        Compartir contenido de otra persona sin
+                        considerar su privacidad puede perjudicarla
+                        y generar conflictos.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mito-card">
+
+                <h3>
+                    ❌ MITO
+                </h3>
+
+                <p>
+                    "Si veo ciberbullying, es mejor no hacer nada."
+                </p>
+
+                <div class="realidad">
+
+                    <strong>
+                        ✅ REALIDAD
+                    </strong>
+
+                    <p>
+                        Informar a un adulto de confianza o a una
+                        autoridad de la institución puede ayudar a
+                        detener la situación y proteger a la persona
+                        afectada.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mito-card">
+
+                <h3>
+                    ❌ MITO
+                </h3>
+
+                <p>
+                    "Solo las personas que reciben los mensajes
+                    sufren las consecuencias."
+                </p>
+
+                <div class="realidad">
+
+                    <strong>
+                        ✅ REALIDAD
+                    </strong>
+
+                    <p>
+                        El ciberbullying también puede afectar la
+                        convivencia y generar un ambiente negativo
+                        dentro de la comunidad escolar.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            🛡️ Conéctate con Respeto
+        </p>
+
+        <p>
+            Proyecto de DPCC - Prevención del ciberbullying
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT DEL QUIZ
+    ========================= -->
+
+    <script>
+
+        const questions = [
+
+            {
+                question: "¿Qué es el ciberbullying?",
+                options: [
+                    "Una forma de acoso realizada mediante medios digitales",
+                    "Una actividad escolar realizada en Internet",
+                    "Un videojuego utilizado entre compañeros",
+                    "Una forma de compartir información académica"
+                ],
+                correct: 0
+            },
+
+            {
+                question: "¿Cuál de estas situaciones puede ser un caso de ciberbullying?",
+                options: [
+                    "Enviar una tarea a un compañero",
+                    "Insultar repetidamente a un estudiante mediante redes sociales",
+                    "Jugar una partida con amigos",
+                    "Enviar un mensaje de felicitación"
+                ],
+                correct: 1
+            },
+
+            {
+                question: "¿Cuál puede ser una consecuencia del ciberbullying?",
+                options: [
+                    "Mayor confianza entre todos los estudiantes",
+                    "Mejor concentración automáticamente",
+                    "Estrés, inseguridad o tristeza",
+                    "Mejor rendimiento académico"
+                ],
+                correct: 2
+            },
+
+            {
+                question: "¿Qué debemos hacer antes de publicar una foto de otra persona?",
+                options: [
+                    "Publicarla rápidamente",
+                    "Compartirla con todos los grupos",
+                    "Considerar si tenemos permiso y cómo podría afectarla",
+                    "Compartirla sin avisar"
+                ],
+                correct: 2
+            },
+
+            {
+                question: "Si recibes mensajes ofensivos relacionados con un posible caso de ciberbullying, ¿qué es recomendable hacer?",
+                options: [
+                    "Responder con otros insultos",
+                    "Guardar evidencias y pedir ayuda a un adulto de confianza",
+                    "Compartir los mensajes para burlarse del responsable",
+                    "Ignorar siempre la situación y no contársela a nadie"
+                ],
+                correct: 1
+            },
+
+            {
+                question: "¿Cuál de estas acciones ayuda a prevenir el ciberbullying?",
+                options: [
+                    "Tratar a los demás con respeto también en Internet",
+                    "Compartir rumores sobre compañeros",
+                    "Publicar fotos de otros sin permiso",
+                    "Participar en burlas grupales"
+                ],
+                correct: 0
+            },
+
+            {
+                question: "¿Por qué no es correcto compartir una foto de otra persona sin su permiso?",
+                options: [
+                    "Porque podría afectar su privacidad y bienestar",
+                    "Porque todas las fotos deben ser privadas",
+                    "Porque las redes sociales no permiten fotografías",
+                    "Porque compartir fotos siempre es ilegal"
+                ],
+                correct: 0
+            },
+
+            {
+                question: "¿A quién se puede acudir ante una situación de ciberbullying en el entorno escolar?",
+                options: [
+                    "A un adulto de confianza o una autoridad de la institución educativa",
+                    "Solamente al responsable del acoso",
+                    "A cualquier desconocido de Internet",
+                    "A nadie, porque es un problema que debe resolverse solo"
+                ],
+                correct: 0
+            },
+
+            {
+                question: "¿Qué actitud favorece una buena convivencia escolar en Internet?",
+                options: [
+                    "La empatía y el respeto",
+                    "Las burlas constantes",
+                    "La difusión de rumores",
+                    "La exclusión de compañeros"
+                ],
+                correct: 0
+            },
+
+            {
+                question: "Imagina que ves que varios estudiantes están burlándose de un compañero en un grupo de chat. ¿Cuál sería una acción responsable?",
+                options: [
+                    "Unirse a las burlas para no quedar fuera",
+                    "Compartir las burlas con otros grupos",
+                    "Informar a un adulto de confianza y no participar en las agresiones",
+                    "Crear más contenido para continuar la situación"
+                ],
+                correct: 2
+            }
+
+        ];
+
+
+        let currentQuestion = 0;
+
+        let score = 0;
+
+        let answered = false;
+
+
+        const questionElement =
+            document.getElementById("quiz-question");
+
+        const optionsElement =
+            document.getElementById("quiz-options");
+
+        const progressElement =
+            document.getElementById("quiz-progress");
+
+        const progressFill =
+            document.getElementById("progress-fill");
+
+        const feedbackElement =
+            document.getElementById("quiz-feedback");
+
+        const nextButton =
+            document.getElementById("quiz-next");
+
+        const quizContainer =
+            document.getElementById("quiz-container");
+
+        const resultElement =
+            document.getElementById("quiz-result");
+
+        const scoreElement =
+            document.getElementById("quiz-score");
+
+        const messageElement =
+            document.getElementById("quiz-message");
+
+
+        function loadQuestion() {
+
+            answered = false;
+
+            feedbackElement.textContent = "";
+
+            nextButton.style.display = "none";
+
+
+            const question =
+                questions[currentQuestion];
+
+
+            progressElement.textContent =
+                "Pregunta " +
+                (currentQuestion + 1) +
+                " de " +
+                questions.length;
+
+
+            /* ACTUALIZAR BARRA */
+
+            const progress =
+                ((currentQuestion + 1) /
+                questions.length) * 100;
+
+            progressFill.style.width =
+                progress + "%";
+
+
+            questionElement.textContent =
+                question.question;
+
+
+            optionsElement.innerHTML = "";
+
+
+            question.options.forEach(
+                (option, index) => {
+
+                    const button =
+                        document.createElement("button");
+
+                    button.className =
+                        "quiz-option";
+
+                    button.textContent =
+                        option;
+
+                    button.onclick =
+                        () => selectAnswer(index);
+
+                    optionsElement.appendChild(button);
+
+                }
+            );
+
+        }
+
+
+        function selectAnswer(selectedIndex) {
+
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+
+            const question =
+                questions[currentQuestion];
+
+
+            const buttons =
+                document.querySelectorAll(".quiz-option");
+
+
+            buttons.forEach(
+                (button, index) => {
+
+                    button.classList.add("disabled");
+
+                    button.disabled = true;
+
+
+                    if (
+                        index === question.correct
+                    ) {
+
+                        button.classList.add("correct");
+
+                    }
+
+
+                    if (
+                        index === selectedIndex &&
+                        selectedIndex !== question.correct
+                    ) {
+
+                        button.classList.add("incorrect");
+
+                    }
+
+                }
+            );
+
+
+            if (
+                selectedIndex === question.correct
+            ) {
+
+                score++;
+
+                feedbackElement.textContent =
+                    "✅ ¡Correcto! Muy bien.";
+
+                feedbackElement.style.color =
+                    "#16a34a";
+
+            } else {
+
+                feedbackElement.textContent =
+                    "❌ No es correcto. La respuesta correcta está marcada en verde.";
+
+                feedbackElement.style.color =
+                    "#dc2626";
+
+            }
+
+
+            nextButton.style.display =
+                "inline-block";
+
+        }
+
+
+        function nextQuestion() {
+
+            currentQuestion++;
+
+
+            if (
+                currentQuestion <
+                questions.length
+            ) {
+
+                loadQuestion();
+
+            } else {
+
+                showResult();
+
+            }
+
+        }
+
+
+        function showResult() {
+
+            quizContainer.style.display =
+                "none";
+
+            resultElement.style.display =
+                "block";
+
+
+            scoreElement.textContent =
+                score + " / " + questions.length;
+
+
+            if (score === 10) {
+
+                messageElement.textContent =
+                    "🏆 ¡Excelente! Demostraste que conoces muy bien el ciberbullying y cómo prevenirlo.";
+
+            } else if (score >= 8) {
+
+                messageElement.textContent =
+                    "🌟 ¡Muy buen trabajo! Tienes buenos conocimientos sobre el ciberbullying y la convivencia escolar.";
+
+            } else if (score >= 6) {
+
+                messageElement.textContent =
+                    "👍 ¡Buen esfuerzo! Conoces varios aspectos importantes, pero todavía puedes seguir aprendiendo.";
+
+            } else {
+
+                messageElement.textContent =
+                    "📚 Sigue aprendiendo. Conocer el ciberbullying ayuda a prevenirlo y a mejorar la convivencia escolar.";
+
+            }
+
+        }
+
+
+        function restartQuiz() {
+
+            currentQuestion = 0;
+
+            score = 0;
+
+            answered = false;
+
+
+            quizContainer.style.display =
+                "block";
+
+            resultElement.style.display =
+                "none";
+
+
+            loadQuestion();
+
+        }
+
+
+        /* INICIAR QUIZ */
+
+        loadQuestion();
+
+    </script>
+
+
+</body>
+</html>
